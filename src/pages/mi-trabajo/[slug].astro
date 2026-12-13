@@ -1,0 +1,107 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate } from '../../utils/format';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const trabajos = await getCollection('trabajos');
+  return trabajos.map((trabajo) => ({
+    params: { slug: trabajo.id },
+    props: { trabajo },
+  }));
+}
+
+interface Props {
+  trabajo: CollectionEntry<'trabajos'>;
+}
+
+const { trabajo } = Astro.props;
+const { title, description, category, cover, coverAlt, date } = trabajo.data;
+const { Content } = await render(trabajo);
+
+const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  `Hola, me interesa la pieza "${title}". ¿Está disponible o se puede hacer por encargo?`
+)}`;
+---
+
+<BaseLayout title={title} description={description} image={cover}>
+  <article class="mx-auto max-w-6xl px-4 pt-32 sm:px-6 sm:pt-36">
+    <nav aria-label="Migas de pan" class="text-xs uppercase tracking-[0.18em] text-brand-ink/50">
+      <a href="/" class="transition-colors hover:text-brand-brown">Inicio</a>
+      <span class="mx-2">/</span>
+      <a href="/mi-trabajo" class="transition-colors hover:text-brand-brown">Mi trabajo</a>
+      <span class="mx-2">/</span>
+      <span class="text-brand-brown">{category}</span>
+    </nav>
+
+    <header class="mt-8 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-3">
+        <span
+          class="rounded-full bg-brand-brown px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-brand-cream"
+        >
+          {category}
+        </span>
+        <time datetime={date.toISOString()} class="text-[11px] uppercase tracking-[0.2em] text-brand-ink/50">
+          {formatDate(date)}
+        </time>
+      </div>
+      <h1 class="mt-5 text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">{title}</h1>
+      <p class="mt-5 text-lg leading-relaxed text-brand-ink/75">{description}</p>
+    </header>
+
+    <div class="mt-12 overflow-hidden rounded-2xl bg-brand-cream shadow-[0_26px_60px_-40px_rgba(34,40,32,0.7)]">
+      <img
+        src={cover}
+        alt={coverAlt}
+        class="aspect-[16/9] w-full object-cover"
+        fetchpriority="high"
+      />
+    </div>
+
+    <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+      <div class="prose prose-lg prose-brand max-w-none">
+        <Content />
+      </div>
+
+      <aside class="h-fit lg:sticky lg:top-32">
+        <div class="rounded-2xl bg-brand-cream p-7 shadow-[0_20px_45px_-35px_rgba(34,40,32,0.7)]">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.24em] text-brand-ink/50">
+            Pedidos
+          </p>
+          <h2 class="mt-3 text-2xl">¿Te gustaría una pieza así?</h2>
+          <p class="mt-3 text-sm leading-relaxed text-brand-ink/70">
+            Escríbenos por WhatsApp y te contamos disponibilidad, tiempos de elaboración y envíos.
+          </p>
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-brand-brown px-5 py-3 text-sm font-semibold text-brand-cream transition hover:bg-brand-ink"
+          >
+            Pedidos Whats
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <ul class="mt-6 space-y-2 border-t border-brand-brown/15 pt-5 text-xs text-brand-ink/60">
+            <li>Piezas a pedido: 2 a 3 semanas.</li>
+            <li>Envíos a todo México.</li>
+            <li>Atención de lunes a sábado.</li>
+          </ul>
+        </div>
+
+        <a
+          href="/mi-trabajo"
+          class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-brand-brown"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M20 12H5M11 6l-6 6 6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          Volver a mi trabajo
+        </a>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>

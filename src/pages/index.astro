@@ -1,0 +1,163 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TrabajoCard from '../components/TrabajoCard.astro';
+import { getCollection } from 'astro:content';
+import { site } from '../data/site';
+
+const trabajos = (await getCollection('trabajos'))
+  .filter((trabajo) => trabajo.data.destacado)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  'Hola, me gustaría hacer un pedido de artesanía.'
+)}`;
+---
+
+<BaseLayout>
+  <section
+    class="relative flex min-h-[100svh] items-center overflow-hidden bg-brand-sand bg-cover bg-center bg-fixed px-4 pb-20 pt-32 sm:px-6"
+    style={{ backgroundImage: "url('/images/hero.svg')" }}
+  >
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/30 via-brand-ink/10 to-transparent"></div>
+
+    <div class="relative mx-auto w-full max-w-6xl">
+      <div
+        class="animate-float-slow max-w-2xl rounded-2xl border border-white/50 bg-brand-cream/75 p-8 shadow-[0_36px_90px_-45px_rgba(34,40,32,0.85)] backdrop-blur-xl motion-reduce:animate-none sm:p-12"
+      >
+        <p class="text-[11px] font-semibold uppercase tracking-[0.3em] text-brand-ink/65">
+          Hecho a mano · Hecho por mujeres
+        </p>
+        <h1 class="mt-6 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
+          Piezas que nacen de las manos y del alma.
+        </h1>
+        <p class="mt-6 max-w-xl text-base leading-relaxed text-brand-ink/80 sm:text-lg">
+          Velas, jabones, cerámica y pintura creados en pequeños lotes por un colectivo de mujeres
+          artesanas.
+        </p>
+        <div class="mt-9 flex flex-wrap items-center gap-3">
+          <a
+            href="/mi-trabajo"
+            class="inline-flex items-center gap-2 rounded-full bg-brand-brown px-7 py-3.5 text-sm font-semibold text-brand-cream transition hover:bg-brand-ink"
+          >
+            Ver mi trabajo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+          <a
+            href="/pedidos"
+            class="inline-flex items-center gap-2 rounded-full border border-brand-brown/40 px-7 py-3.5 text-sm font-semibold text-brand-brown transition hover:border-brand-brown hover:bg-brand-brown/5"
+          >
+            Hacer un pedido
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-brand-cream/80 sm:flex">
+      <span class="text-[10px] uppercase tracking-[0.3em]">Desliza</span>
+      <span class="h-10 w-px bg-brand-cream/50"></span>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6 sm:pt-24">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-ink/60">
+          Selección del taller
+        </p>
+        <h2 class="mt-3 text-4xl sm:text-5xl">Piezas destacadas</h2>
+      </div>
+      <a
+        href="/mi-trabajo"
+        class="group inline-flex items-center gap-2 text-sm font-medium text-brand-brown"
+      >
+        Ver todo el trabajo
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">
+          <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {trabajos.map((trabajo) => <TrabajoCard trabajo={trabajo} />)}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="relative overflow-hidden rounded-2xl">
+        <img
+          src="/images/taller.svg"
+          alt="Taller con cerámica, telas y piezas en proceso"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[7/5] w-full object-cover"
+        />
+      </div>
+      <div>
+        <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-ink/60">
+          El colectivo
+        </p>
+        <h2 class="mt-3 text-4xl sm:text-5xl">Cuatro oficios, muchas manos.</h2>
+        <p class="mt-6 text-base leading-relaxed text-brand-ink/80">
+          Somos un grupo de mujeres que trabaja la cera, el jabón, la tierra y el color. Compartimos
+          el taller, los materiales y las tardes de café, pero cada quien firma su propio oficio.
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-brand-ink/80">
+          Hacemos lotes pequeños porque nos interesa cuidar el detalle: la mecha bien puesta, el
+          esmalte que se asienta, el olor que se queda en la casa.
+        </p>
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {['Hecho a mano', 'Pequeños lotes', 'Materiales nobles', 'Pedidos a medida'].map((item) => (
+            <li class="rounded-full border border-brand-brown/25 px-4 py-2 text-xs font-medium tracking-wide text-brand-brown">
+              {item}
+            </li>
+          ))}
+        </ul>
+        <a
+          href="/acerca-de"
+          class="group mt-9 inline-flex items-center gap-2 text-sm font-semibold text-brand-brown"
+        >
+          Conoce a las creadoras
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" class="transition-transform duration-300 group-hover:translate-x-1">
+            <path d="M4 12h15M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pt-24 sm:px-6">
+    <div class="relative overflow-hidden rounded-2xl bg-brand-brown px-6 py-12 text-brand-cream sm:px-12 sm:py-16">
+      <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full border border-brand-cream/10"></div>
+      <div class="absolute -bottom-24 -left-10 h-72 w-72 rounded-full border border-brand-cream/10"></div>
+      <div class="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-cream/60">
+            ¿Buscas algo especial?
+          </p>
+          <h2 class="mt-3 max-w-xl text-4xl text-brand-cream sm:text-5xl">
+            Hacemos piezas a tu medida.
+          </h2>
+          <p class="mt-4 max-w-lg text-sm leading-relaxed text-brand-cream/75">
+            Regalos para eventos, aromas personalizados o vajilla para un restaurante pequeño.
+            Cuéntanos qué imaginas y lo hacemos juntas.
+          </p>
+        </div>
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-cream px-7 py-3.5 text-sm font-semibold text-brand-brown transition hover:bg-white"
+        >
+          Pedidos Whats
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

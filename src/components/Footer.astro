@@ -1,0 +1,77 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+
+const year = new Date().getFullYear();
+const whatsappHref = `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
+  'Hola, me gustaría hacer un pedido de artesanía.'
+)}`;
+---
+
+<footer class="mt-24 px-3 pb-6 sm:px-6">
+  <div
+    class="mx-auto max-w-6xl rounded-lg bg-brand-cream px-6 py-12 text-brand-ink sm:px-10 sm:py-14"
+  >
+    <div class="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div>
+        <a href="/" class="inline-block text-brand-brown" aria-label="Omecihuatl, ir al inicio">
+          <Logo class="h-16 w-[260px]" />
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-brand-ink/70">
+          Colectivo de mujeres creadoras que trabajan la cera, el jabón, la tierra y el color.
+          Piezas hechas a mano, en pequeños lotes, con tiempo y con alma.
+        </p>
+        <p class="mt-6 text-xs uppercase tracking-[0.22em] text-brand-brown/70">{site.location}</p>
+      </div>
+
+      <nav aria-label="Navegación del pie de página">
+        <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-brown/70">Explorar</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li><a class="transition-colors hover:text-brand-brown" href="/mi-trabajo">Mi trabajo</a></li>
+          <li><a class="transition-colors hover:text-brand-brown" href="/acerca-de">Acerca de</a></li>
+          <li><a class="transition-colors hover:text-brand-brown" href="/pedidos">Pedidos Whats</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-xs font-semibold uppercase tracking-[0.22em] text-brand-brown/70">Contacto</h2>
+        <ul class="mt-4 space-y-3 text-sm">
+          <li>
+            <a
+              class="inline-flex items-center gap-2 transition-colors hover:text-brand-brown"
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+          <li><a class="transition-colors hover:text-brand-brown" href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li>
+            <a
+              class="inline-flex items-center gap-2 transition-colors hover:text-brand-brown"
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 17 17 7M9 7h8v8" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-brand-brown/15 pt-6 text-xs text-brand-ink/55 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <p>© {year} {site.name}. Todos los derechos reservados.</p>
+      <p>Hecho a mano, hecho por mujeres.</p>
+    </div>
+  </div>
+</footer>

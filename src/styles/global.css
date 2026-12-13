@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-brand-brown: #362E17;
+  --color-brand-cream: #F0E9DB;
+  --color-brand-sand: #B8AD97;
+  --color-brand-ink: #222820;
+
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Karla", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float-slow: float-slow 12s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.9s ease-out both;
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(-0.35deg);
+    }
+    50% {
+      transform: translate3d(0, -16px, 0) rotate(0.35deg);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-brand-sand);
+    color: var(--color-brand-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--color-brand-brown);
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-brown);
+    color: var(--color-brand-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-brown);
+    outline-offset: 3px;
+  }
+}
+
+.prose-brand {
+  --tw-prose-body: var(--color-brand-ink);
+  --tw-prose-headings: var(--color-brand-brown);
+  --tw-prose-lead: var(--color-brand-ink);
+  --tw-prose-links: var(--color-brand-brown);
+  --tw-prose-bold: var(--color-brand-brown);
+  --tw-prose-counters: var(--color-brand-brown);
+  --tw-prose-bullets: var(--color-brand-brown);
+  --tw-prose-hr: color-mix(in srgb, var(--color-brand-brown) 20%, transparent);
+  --tw-prose-quotes: var(--color-brand-brown);
+  --tw-prose-quote-borders: color-mix(in srgb, var(--color-brand-brown) 30%, transparent);
+}
+
+.prose-brand :where(a):hover {
+  text-decoration-color: var(--color-brand-brown);
+}

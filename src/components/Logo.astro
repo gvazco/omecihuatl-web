@@ -1,0 +1,16 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<img
+  src="/images/logo.png"
+  alt="Omecihuatl, artesanía hecha por mujeres"
+  width="350"
+  height="81"
+  class:list={['object-contain object-left', className]}
+  decoding="async"
+/>
