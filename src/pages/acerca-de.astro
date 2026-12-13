@@ -1,41 +1,41 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 const creadoras = [
   {
-    name: 'Ximena',
-    craft: 'Cerámica',
-    bio: 'Modela la tierra desde hace ocho años. Le gustan los bordes irregulares y las tazas que pesan bien en la mano.',
+    name: "Alejandra",
+    craft: "Cerámica",
+    bio: "Cada detalle cuenta, sólo conoce la perfección. Le gustan los bordes irregulares y las tazas que pesan bien en la mano.",
   },
   {
-    name: 'Renata',
-    craft: 'Velas',
-    bio: 'Mezcla ceras y aromas en el taller. Cada vela que vierte lleva una nota escrita a mano para quien la enciende.',
+    name: "Alejandra",
+    craft: "Velas",
+    bio: "Mezcla ceras y aromas en el taller. Cada vela que vierte lleva una nota escrita a mano para quien la enciende.",
   },
   {
-    name: 'Camila',
-    craft: 'Jabones',
-    bio: 'Cura las barras en el estante de madera y cuida el calendario de la caléndula. Cree en las rutinas simples.',
+    name: "Alejandra",
+    craft: "Jabones",
+    bio: "Cura las barras en el estante de madera y cuida el calendario de la caléndula. Cree en las rutinas simples.",
   },
   {
-    name: 'Lucía',
-    craft: 'Pintura',
-    bio: 'Pinta paisajes y escenas de cocina. Trabaja por capas, dejando que el color se asiente entre una sesión y otra.',
+    name: "Kassandra",
+    craft: "Pintura",
+    bio: "Pinta paisajes y escenas de la vida diaria. Trabaja por capas, dejando que el color se asiente entre una sesión y otra.",
   },
 ];
 
 const valores = [
   {
-    title: 'Hecho a mano',
-    text: 'Cada pieza pasa por nuestras manos de principio a fin. No hay producción en serie ni atajos industriales.',
+    title: "Hecho a mano",
+    text: "Cada pieza pasa por nuestras manos de principio a fin. No hay producción en serie ni atajos industriales.",
   },
   {
-    title: 'Pequeños lotes',
-    text: 'Producimos poco para cuidar el detalle y evitar el desperdicio. Lo que sobra, se convierte en otra pieza.',
+    title: "Pequeños lotes",
+    text: "Producimos poco para cuidar el detalle y evitar el desperdicio. Lo que sobra, se convierte en otra pieza.",
   },
   {
-    title: 'Materiales nobles',
-    text: 'Cera de soya, aceites vegetales, pastas de alta temperatura y pigmentos libres de plomo.',
+    title: "Materiales nobles",
+    text: "Cera de soya, aceites vegetales, pastas de alta temperatura y pigmentos libres de plomo.",
   },
 ];
 ---
@@ -45,14 +45,16 @@ const valores = [
   description="Somos un colectivo de mujeres creadoras que trabaja velas, jabones, cerámica y pintura a mano."
 >
   <section class="mx-auto max-w-6xl px-4 pt-32 sm:px-6 sm:pt-36">
-    <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-ink/60">Acerca de</p>
+    <p class="text-[11px] font-semibold uppercase tracking-[0.28em] text-brand-ink/60">
+      Acerca de
+    </p>
     <div class="mt-4 grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
       <h1 class="text-5xl leading-[1.05] sm:text-6xl">
         Un colectivo que trabaja despacio.
       </h1>
       <p class="max-w-md text-base leading-relaxed text-brand-ink/75">
-        Somos cuatro mujeres, cuatro oficios y un mismo taller. Nos une la idea de hacer objetos que
-        duren y que guarden algo de quien los hizo.
+        Somos cuatro mujeres, cuatro oficios y un mismo taller. Nos une la idea
+        de hacer objetos que duren y que guarden algo de quien los hizo.
       </p>
     </div>
   </section>
@@ -78,18 +80,20 @@ const valores = [
       </div>
       <div class="space-y-5 text-base leading-relaxed text-brand-ink/80">
         <p>
-          El colectivo nació hace seis años, cuando dos de nosotras empezamos a hacer jabón en una
-          cocina prestada. Al poco tiempo se sumaron la cerámica y las velas, y el taller dejó de
-          caber en una mesa.
+          El colectivo nació hace seis años, cuando dos de nosotras empezamos a
+          hacer jabón en una cocina prestada. Al poco tiempo se sumaron la
+          cerámica y las velas, y el taller dejó de caber en una mesa.
         </p>
         <p>
-          Hoy compartimos un espacio en la Ciudad de México, con horno, estantes de curado y una
-          mesa larga donde caben todas. Trabajamos por temporadas y por encargo, sin prisa por
-          crecer, cuidando que cada pieza salga como queremos.
+          Hoy compartimos un espacio en la Ciudad de México, con horno, estantes
+          de curado y una mesa larga donde caben todas. Trabajamos por
+          temporadas y por encargo, sin prisa por crecer, cuidando que cada
+          pieza salga como queremos.
         </p>
         <p>
-          Nos interesa que las personas sepan quién hizo lo que tienen en casa. Por eso cada pieza
-          va firmada: un nombre, una fecha y el oficio que la hizo posible.
+          Nos interesa que las personas sepan quién hizo lo que tienen en casa.
+          Por eso cada pieza va firmada: un nombre, una fecha y el oficio que la
+          hizo posible.
         </p>
       </div>
     </div>
@@ -99,9 +103,13 @@ const valores = [
     <div class="grid gap-6 md:grid-cols-3">
       {valores.map((valor, index) => (
         <div class="rounded-2xl bg-brand-cream/55 p-7">
-          <span class="font-display text-3xl text-brand-brown/40">0{index + 1}</span>
+          <span class="font-display text-3xl text-brand-brown/40">
+            0{index + 1}
+          </span>
           <h3 class="mt-4 text-2xl">{valor.title}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-brand-ink/70">{valor.text}</p>
+          <p class="mt-3 text-sm leading-relaxed text-brand-ink/70">
+            {valor.text}
+          </p>
         </div>
       ))}
     </div>
@@ -126,7 +134,9 @@ const valores = [
             <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.22em] text-brand-ink/50">
               {creadora.craft}
             </p>
-            <p class="mt-3 text-sm leading-relaxed text-brand-ink/70">{creadora.bio}</p>
+            <p class="mt-3 text-sm leading-relaxed text-brand-ink/70">
+              {creadora.bio}
+            </p>
           </div>
         </article>
       ))}
@@ -136,7 +146,8 @@ const valores = [
   <section class="mx-auto max-w-6xl px-4 pt-20 sm:px-6">
     <blockquote class="mx-auto max-w-3xl text-center">
       <p class="font-display text-3xl leading-snug text-brand-brown sm:text-4xl">
-        “No hacemos objetos perfectos. Hacemos objetos que alguien quiso tocar antes de llevárselos.”
+        “No hacemos objetos perfectos. Hacemos objetos que alguien quiso tocar
+        antes de llevárselos.”
       </p>
       <footer class="mt-5 text-[11px] uppercase tracking-[0.24em] text-brand-ink/50">
         El colectivo
